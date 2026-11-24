@@ -129,3 +129,56 @@ dialog .dh button{background:none;border:0;color:#fff;font-size:20px;cursor:poin
 dialog dl{padding:8px 20px 18px;display:grid;grid-template-columns:110px 1fr;gap:0}
 dialog dt{font-weight:700;color:var(--muted);font-size:13.5px;padding:11px 0;border-bottom:1px solid var(--line)}
 dialog dd{padding:11px 0;border-bottom:1px solid var(--line);font-size:15px;word-break:break-word}
+
+/* Reporte: gráfico de barras */
+.grafico{display:flex;align-items:flex-end;gap:16px;padding:28px 22px 16px;min-height:320px;overflow-x:auto;border-bottom:1px solid var(--line)}
+.grafico .col{flex:1 0 70px;max-width:130px;display:flex;flex-direction:column;align-items:center;gap:6px}
+.grafico .val{font-weight:800;font-size:15px}
+.grafico .bar{width:100%;max-width:64px;border-radius:8px 8px 0 0;background:linear-gradient(180deg,#8a57e6,var(--purple))}
+.grafico .eti{font-size:13px;font-weight:600;color:var(--muted);text-align:center;word-break:break-word;min-height:2.6em}
+.grafico .vacio{width:100%}
+
+/* ===== Formularios (formulario.html y prestamos.html): <body class="form-page"> ===== */
+body.form-page{display:block}
+.form-page .fh{background:linear-gradient(180deg,var(--navy),#0a1530);color:#fff;display:flex;align-items:center;gap:16px;padding:12px 24px}
+.form-page .fh-logo{height:42px;width:auto}
+.form-page .fh-title{font-weight:800;font-size:22px;letter-spacing:-1px}
+.form-page .fh-title span{color:var(--red)}
+.form-page .fh-back{margin-left:auto;color:#fff;font-weight:600;font-size:14px;padding:8px 14px;border:1px solid rgba(255,255,255,.35);border-radius:8px;white-space:nowrap}
+.form-page .fh-back:hover{background:rgba(255,255,255,.1)}
+
+.form-page .fmain{padding:28px 16px 40px;display:flex;justify-content:center}
+.form-page .container{width:100%;max-width:720px;background:#fff;border-radius:12px;box-shadow:0 6px 24px rgba(20,33,61,.1);overflow:hidden;align-self:flex-start}
+.form-page .container>h2{background:var(--navy);color:#fff;font-size:18px;font-weight:700;padding:16px 24px;border-bottom:3px solid var(--red)}
+.form-page form{padding:24px}
+
+.form-page .grid{display:grid;grid-template-columns:1fr;gap:18px}
+@media(min-width:640px){
+  .form-page .grid{grid-template-columns:1fr 1fr;gap:18px 20px}
+  .form-page .full{grid-column:1/-1}
+}
+
+.form-page label{display:block;font-size:13px;font-weight:700;color:var(--muted);margin-bottom:6px;letter-spacing:.02em}
+.form-page input,.form-page select,.form-page textarea{width:100%;padding:12px 14px;border:1px solid #cfd6e4;border-radius:8px;font:inherit;font-size:16px;color:var(--ink);background:#fff;outline:none;transition:border-color .15s,box-shadow .15s}
+.form-page input:focus,.form-page select:focus,.form-page textarea:focus{border-color:var(--blue);box-shadow:0 0 0 3px rgba(10,91,208,.18)}
+.form-page textarea{resize:vertical;min-height:120px}
+
+.form-page button[type=submit]{width:100%;margin-top:24px;padding:14px;background:var(--blue);color:#fff;border:0;border-radius:10px;font:inherit;font-size:16px;font-weight:700;cursor:pointer;transition:filter .15s,transform .1s}
+.form-page button[type=submit]:hover{filter:brightness(1.12)}
+.form-page button[type=submit]:active{transform:scale(.99)}
+.form-page button[type=submit]:disabled{opacity:.6;cursor:not-allowed}
+
+.form-page .msg{margin-top:16px;padding:12px;border-radius:8px;font-size:14px;text-align:center;display:none}
+.form-page .msg.ok{background:#d8f5e1;color:#0a7a36;display:block}
+.form-page .msg.err{background:#fcd9dc;color:#c0121f;display:block}
+
+.toast{position:fixed;top:20px;right:20px;background:var(--green);color:#fff;padding:14px 22px;border-radius:10px;display:none;box-shadow:0 8px 24px rgba(0,0,0,.25);font-weight:700;z-index:1000;animation:fadeIn .4s}
+@keyframes fadeIn{from{opacity:0;transform:translateY(-16px)}to{opacity:1;transform:translateY(0)}}
+
+@media(max-width:480px){
+  .form-page .fh{padding:10px 14px;gap:10px}
+  .form-page .fh-logo{height:34px}
+  .form-page .fh-title{font-size:18px}
+  .form-page .fmain{padding:16px 10px 30px}
+  .form-page form{padding:18px}
+}

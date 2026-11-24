@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reportes | TRACKING WEB</title>
+<link rel="icon" type="image/x-icon" href="img/apple-touch-icon.png">
+<link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+<aside class="side" id="side">
+  <div class="brand">
+    <img src="img/imagen001.png" alt="Mitsubishi Electric" class="logo-img">
+    <h1>TRACKING<span>WEB</span></h1>
+    <p>Gestión y Control</p>
+  </div>
+
+  <nav class="nav" id="nav">
+    <a href="index.html"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10"/></svg>Inicio</a>
+    <div class="grp" id="g-tecnicos">
+      <button type="button" class="gbtn" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>Técnicos<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <ul class="sub"><li><a href="https://whatsform.com/zg8wlv" target="_blank" rel="noopener noreferrer">Solicitud de materiales BOG_07</a></li><li><a href="https://whatsform.com/lpodzr" target="_blank" rel="noopener noreferrer">Solicitud de materiales BOG_09</a></li></ul>
+    </div>
+    <div class="grp" id="g-gestor">
+      <button type="button" class="gbtn" aria-expanded="false"><svg viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 13l2 2 4-4"/></svg>Gestor<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <ul class="sub"><li><a href="formulario.html" target="_blank" rel="noopener noreferrer">Ingreso de material al almacén</a></li><li><a href="prestamos.html" target="_blank" rel="noopener noreferrer">Préstamos de iluminación</a></li></ul>
+    </div>
+    <div class="grp" id="g-registros">
+      <button type="button" class="gbtn" aria-expanded="false"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>Registros<svg class="chev" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></button>
+      <ul class="sub"><li><a href="tabla.html" target="_blank" rel="noopener noreferrer">Registros de almacén</a></li><li><a href="tabla-prestamos.html" target="_blank" rel="noopener noreferrer">Registros de préstamos</a></li></ul>
+    </div>
+    <a href="reportes.html" class="on"><svg viewBox="0 0 24 24"><path d="M5 21V12M12 21V4M19 21V9"/></svg>Reportes</a>
+    <a href="#" id="salir"><svg viewBox="0 0 24 24"><path d="M10 4H5v16h5M15 8l4 4-4 4M19 12H9"/></svg>Cerrar Sesión</a>
+  </nav>
+
+  <div class="lema">Trabajamos juntos<br>por un mejor servicio</div>
+</aside>
+
+<div class="main">
+  <header class="top">
+    <button class="burger" id="burger" aria-label="Abrir menú"><svg viewBox="0 0 28 28"><path d="M4 8h20M4 14h20M4 20h20"/></svg></button>
+    <div class="logo">TRACKING<span>WEB</span></div>
+    <div class="sub">Sistema de Solicitud de Materiales y Gestión Administrativa</div>
+    <div class="user"><span class="avatar" id="ini">E</span><span id="usuario">Estefan Contreras</span></div>
+  </header>
+
+  <div class="content">
+    <div class="wrap">
+      <section class="panel">
+        <header>Reporte de órdenes por ruta
+          <div class="acc">
+            <select class="buscar" id="repModo" aria-label="Qué contar"><option value="ordenes">Órdenes distintas</option><option value="registros">Registros</option></select>
+            <button class="btn-act" id="repAct" type="button">↻ Actualizar</button>
+          </div>
+        </header>
+        <div class="grafico" id="grafico" role="img" aria-label="Gráfico de barras de órdenes por ruta"><div class="vacio">Cargando datos...</div></div>
+        <div class="total" id="repTotal"></div>
+      </section>
+    </div>
+  </div>
+</div>
+
+<script>
+if(sessionStorage.getItem("logueado")!=="true"){ location.href="login.html"; }
+
+/* ====== CONFIGURA AQUÍ ====== */
+const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyn0dylC1UIXGYD62hahowOJ_mbRfT3-QxMcVs_-nEqRx5SO-hng0CcjTAtFpsBK5TSug/exec";  // misma URL del index y tabla.html
+const USUARIO = "Estefan Contreras";
+/* ============================ */
+
+const $ = id => document.getElementById(id);
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+let todos = [];
+
+async function cargar(){
+  $("grafico").innerHTML = `<div class="vacio">Cargando datos...</div>`;
+  $("repTotal").textContent = "";
+  try{
+    const r = await fetch(APPS_SCRIPT_URL);
+    todos = (await r.json()).filter(x => x.ESTADO !== "CTEC");
+    graficar();
+  }catch(e){
+    console.error(e);
+    $("grafico").innerHTML = `<div class="vacio">No se pudieron cargar los datos. Revisa que el Apps Script esté publicado.</div>`;
+  }
+}
+
+function graficar(){
+  const modo = $("repModo").value, g = {};
+  todos.forEach(r => {
+    const ruta = String(r.RUTA||"").trim() || "Sin ruta";
+    const o = String(r.ORDEN||"").trim();
+    g[ruta] = g[ruta] || {set:new Set(), n:0};
+    g[ruta].n++; if(o) g[ruta].set.add(o);
+  });
+  const filas = Object.entries(g)
+    .map(([ruta,v]) => [ruta, modo==="ordenes" ? v.set.size : v.n])
+    .filter(f => f[1] > 0).sort((a,b) => b[1]-a[1]);
+  if(!filas.length){ $("grafico").innerHTML = `<div class="vacio">Sin datos para graficar.</div>`; $("repTotal").textContent = ""; return; }
+  const max = Math.max(...filas.map(f => f[1]));
+  $("grafico").innerHTML = filas.map(([ruta,c]) => `
+    <div class="col"><span class="val">${c}</span><div class="bar" style="height:${Math.max(6, Math.round(c/max*240))}px" title="${esc(ruta)}: ${c}"></div><span class="eti">${esc(ruta)}</span></div>`).join("");
+  const total = filas.reduce((a,f) => a+f[1], 0);
+  $("repTotal").textContent = total + (modo==="ordenes" ? " órdenes" : " registros") + " en " + filas.length + (filas.length===1 ? " ruta" : " rutas");
+}
+
+$("usuario").textContent = USUARIO;
+$("ini").textContent = USUARIO.charAt(0).toUpperCase();
+$("burger").onclick = () => $("side").classList.toggle("open");
+document.querySelectorAll(".gbtn").forEach(b => b.onclick = () => {
+  const o = b.parentElement.classList.toggle("open");
+  b.setAttribute("aria-expanded", o);
+});
+$("salir").onclick = e => { e.preventDefault(); sessionStorage.removeItem("logueado"); location.href="login.html"; };
+$("repModo").addEventListener("change", graficar);
+$("repAct").onclick = cargar;
+cargar();
+</script>
+</body>
+</html>
