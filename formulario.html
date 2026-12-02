@@ -81,12 +81,30 @@
 
 <div id="popup" class="toast">✅ Registro enviado correctamente</div>
 
+<div id="cargando" class="overlay" role="status" aria-live="polite" aria-hidden="true">
+  <div class="box">
+    <div class="spinner"></div>
+    <strong>Guardando registro...</strong>
+    <p>Por favor espera, no cierres esta página.</p>
+  </div>
+</div>
+
 <script>
+function ocupado(form, on) {
+  const btn = form.querySelector('button[type="submit"]');
+  btn.disabled = on;
+  btn.textContent = on ? "Guardando..." : "Enviar Registro";
+  const c = document.getElementById("cargando");
+  c.classList.toggle("on", on);
+  c.setAttribute("aria-hidden", String(!on));
+}
+
 document.getElementById("miFormulario").addEventListener("submit", function(e) {
   e.preventDefault();
 
   const form = this;
   const data = new FormData(form);
+  ocupado(form, true);
 
   // 👀 Verifica en consola que los campos se capturan
   console.log("EDIFICIO:", data.get("EDIFICIO"));
@@ -109,8 +127,10 @@ document.getElementById("miFormulario").addEventListener("submit", function(e) {
     setTimeout(() => popup.style.display = "none", 3000);
   })
   .catch(error => {
+    ocupado(form, false);
     alert("❌ Error al enviar el registro");
-  });
+  })
+  .finally(() => ocupado(form, false));
 });
 </script>
 </body>
