@@ -190,3 +190,17 @@ body.form-page{display:block}
 .overlay .box p{color:var(--muted);font-size:14px;margin-top:4px}
 .spinner{width:46px;height:46px;border:5px solid #dbe3f3;border-top-color:var(--blue);border-radius:50%;animation:spin .8s linear infinite;margin:0 auto 14px}
 @keyframes spin{to{transform:rotate(360deg)}}
+
+/* Opciones desplegables de cada módulo */
+.card .go svg{transition:transform .15s}
+.card.activa{transform:translateY(-3px);box-shadow:0 10px 22px rgba(20,33,61,.3);outline:3px solid rgba(20,33,61,.18)}
+.card.activa .go svg{transform:rotate(90deg)}
+.opciones{--tono:var(--blue);margin-top:16px;background:#fff;border-radius:10px;border-top:4px solid var(--tono);box-shadow:0 2px 8px rgba(20,33,61,.08);padding:16px 20px 20px;animation:desplegar .2s ease-out}
+.opciones.c1{--tono:var(--blue)}.opciones.c2{--tono:var(--green)}.opciones.c3{--tono:var(--orange)}.opciones.c4{--tono:var(--purple)}
+.op-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;font-size:17px}
+.op-head button{background:none;border:0;font-size:18px;color:var(--muted);cursor:pointer;padding:2px 6px}
+.op-lista{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px}
+.op{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 16px;border:1px solid var(--line);border-radius:10px;background:#f7f9fc;font-weight:600;font-size:15px}
+.op svg{width:18px;height:18px;flex-shrink:0;fill:none;stroke:currentColor;stroke-width:3;color:var(--tono)}
+.op:hover{border-color:var(--tono);background:#fff}
+@keyframes desplegar{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:translateY(0)}}

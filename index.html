@@ -59,17 +59,17 @@
 
     <div class="wrap">
       <div class="cards">
-        <button type="button" class="card c1" data-open="g-tecnicos">
+        <button type="button" class="card c1" data-open="g-tecnicos" aria-expanded="false" aria-controls="opciones">
           <svg class="ic" viewBox="0 0 24 24"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
           <h3>Solicitar Materiales</h3><p>Realiza tu solicitud de materiales fácilmente</p>
           <span class="go"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
         </button>
-        <button type="button" class="card c2" data-open="g-registros">
+        <button type="button" class="card c2" data-open="g-registros" aria-expanded="false" aria-controls="opciones">
           <svg class="ic" viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6zM14 3v5h5M9 13h7M9 17h7"/></svg>
           <h3>Tracking Almacén</h3><p>Consulta los ingresos de materiales al almacén</p>
           <span class="go"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
         </button>
-        <button type="button" class="card c3" data-open="g-gestor">
+        <button type="button" class="card c3" data-open="g-gestor" aria-expanded="false" aria-controls="opciones">
           <svg class="ic" viewBox="0 0 24 24"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2h6v2M9 13l2 2 4-4"/></svg>
           <h3>Registros gestor</h3><p>Registros de ingresos y prestamos</p>
           <span class="go"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
@@ -80,6 +80,11 @@
           <span class="go"><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></span>
         </a>
       </div>
+
+      <section class="opciones" id="opciones" hidden aria-label="Opciones del módulo">
+        <div class="op-head"><strong id="opTitulo"></strong><button type="button" id="opCerrar" aria-label="Cerrar opciones">✕</button></div>
+        <div class="op-lista" id="opLista"></div>
+      </section>
 
       <div class="grid2">
         <section class="panel">
@@ -182,16 +187,32 @@ if(HERO_IMG){
   im.src = HERO_IMG + exts[0];
 }
 $("burger").onclick = () => $("side").classList.toggle("open");
-function abrir(id){
-  const g=$(id); g.classList.add("open");
-  g.querySelector(".gbtn").setAttribute("aria-expanded","true");
-  $("side").classList.add("open");
+/* Opciones de cada módulo: salen de los enlaces del menú lateral (un solo lugar donde editarlos) */
+let cardAbierta = null;
+function cerrarOpciones(){
+  $("opciones").hidden = true;
+  document.querySelectorAll(".card[data-open]").forEach(c => { c.classList.remove("activa"); c.setAttribute("aria-expanded","false"); });
+  cardAbierta = null;
+}
+function opciones(card){
+  if(cardAbierta === card) return cerrarOpciones();
+  cerrarOpciones();
+  const links = [...$(card.dataset.open).querySelectorAll(".sub a")];
+  $("opTitulo").textContent = card.querySelector("h3").textContent;
+  $("opLista").innerHTML = links.map(a => `<a class="op" href="${esc(a.getAttribute("href"))}" target="_blank" rel="noopener noreferrer"><span>${esc(a.textContent)}</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`).join("");
+  $("opciones").className = "opciones " + [...card.classList].find(c => /^c\d$/.test(c));
+  $("opciones").hidden = false;
+  card.classList.add("activa"); card.setAttribute("aria-expanded","true");
+  cardAbierta = card;
+  $("opciones").scrollIntoView({behavior:"smooth", block:"nearest"});
 }
 document.querySelectorAll(".gbtn").forEach(b=>b.onclick=()=>{
   const o=b.parentElement.classList.toggle("open");
   b.setAttribute("aria-expanded",o);
 });
-document.querySelectorAll("[data-open]").forEach(c=>c.onclick=()=>abrir(c.dataset.open));
+document.querySelectorAll(".card[data-open]").forEach(c => c.onclick = () => opciones(c));
+$("opCerrar").onclick = cerrarOpciones;
+document.addEventListener("keydown", e => { if(e.key === "Escape" && cardAbierta) cerrarOpciones(); });
 $("salir").onclick=e=>{ e.preventDefault(); sessionStorage.removeItem("logueado"); location.href="login.html"; };
 cargar();
 </script>
