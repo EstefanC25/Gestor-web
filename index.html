@@ -4,7 +4,12 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>TRACKING WEB</title>
-<link rel="icon" type="image/x-icon" href="img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="48x48" href="img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="32x32" href="img/favicon-32.png">
+<link rel="apple-touch-icon" href="img/apple-touch-icon.png">
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0e1d3a">
+<meta name="apple-mobile-web-app-title" content="Tracking Web">
 <link rel="stylesheet" href="estilos.css">
 </head>
 <body>
@@ -199,8 +204,8 @@ function opciones(card){
   cerrarOpciones();
   const links = [...$(card.dataset.open).querySelectorAll(".sub a")];
   $("opTitulo").textContent = card.querySelector("h3").textContent;
-  $("opLista").innerHTML = links.map(a => `<a class="op" href="${esc(a.getAttribute("href"))}" target="_blank" rel="noopener noreferrer"><span>${esc(a.textContent)}</span><svg viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`).join("");
-  $("opciones").className = "opciones " + [...card.classList].find(c => /^c\d$/.test(c));
+  $("opLista").innerHTML = links.map(a => `<a class="op" href="${esc(a.getAttribute("href"))}" target="_blank" rel="noopener noreferrer"><span>${esc(a.textContent)}</span><svg width="18" height="18" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></svg></a>`).join("");
+  $("opciones").className = "opciones t" + [...card.classList].find(c => /^c\d$/.test(c)).slice(1);
   $("opciones").hidden = false;
   card.classList.add("activa"); card.setAttribute("aria-expanded","true");
   cardAbierta = card;
@@ -216,5 +221,6 @@ document.addEventListener("keydown", e => { if(e.key === "Escape" && cardAbierta
 $("salir").onclick=e=>{ e.preventDefault(); sessionStorage.removeItem("logueado"); location.href="login.html"; };
 cargar();
 </script>
+<script>if("serviceWorker" in navigator){addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));}</script>
 </body>
 </html>
